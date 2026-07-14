@@ -2,7 +2,26 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from typing import Dict, List
 import json
 
+# Router
+from app.api.websockets import router as websocket_router
+
+# Init auction methods
+from pydantic import BaseModel
+from app.services.auction import AuctionService
+
+class AuctionSetup(BaseModel):
+    room_id: str
+    teams: List[str]
+    players: List[dict] # [{"id": "p1", "name": "etc", "group": "ADC"}, ...]
+
 app = FastAPI()
+
+# Update router
+app.include_router(websocket_router)
+
+@app.get("/")
+async def root():
+    return {"message": "Auction server running"}
 
 # Mangaer class for websocket connection
 class ConnectionManager:
@@ -94,3 +113,20 @@ async def auction_endpoint(websocket: WebSocket, room_id: str, team_id: str):
             "type": "system",
             "message": f"[{team_id}] 팀이 퇴장했습니다."
         }, room_id)
+
+@app.post("/api/auction/start")
+async def start_auction(setup_data: AuctionSetup):
+    # Init settings
+    result = await AuctionService.initialize_auction(
+        room_id=setup_data.room_id,
+        players=setup_data.players,
+        teams=setup_data.teams
+    )
+
+    # Get first player
+    first_player_result = await AuctionService.start_next_player(room_id=setup_data.room_id)
+
+    return {
+        "message": result["message"],
+        "first_player": first_player_result
+    }

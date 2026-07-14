@@ -94,6 +94,7 @@ PyVISA-py==0.8.1
 pyzmq==27.1.0
 qiskit==2.3.0
 qiskit-aer==0.17.2
+redis==8.0.1
 referencing==0.37.0
 requests==2.32.5
 rich==14.1.0
