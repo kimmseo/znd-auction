@@ -113,7 +113,8 @@ class AuctionServices:
                 # TODO: random_team player list add player method
         else:
             # bid success
-            result_msg = f"{current_player} 선수가 [{bidder}] 팀에 {bid}포인트로 낙찰되었습니다."
+            result_msg = f"{current_player} 선수가 [{bidder}] 팀에 {bid}포인트로 \
+            낙찰되었습니다."
             # TODO: add player to team list method
 
         # init current auction state
@@ -203,7 +204,8 @@ class AuctionServices:
                 "status": "auto_assigned",
                 "player_info": player_info,
                 "team_id": auto_assign_team,
-                "message": f"[{player_info.get('name', next_player_id)}] 선수는 {group} 포지션 마지막 남은 팀인 [{auto_assign_team}]에 0포인트로 자동 합류합니다!"
+                "message": f"[{player_info.get('name', next_player_id)}] 선수는 \
+                {group} 포지션 마지막 남은 팀인 [{auto_assign_team}]에 0포인트로 자동 합류합니다!"
             }
 
         # if not auto join, reset auction state
@@ -264,4 +266,5 @@ class AuctionServices:
             }
             await redis_client.hset(teams_key, team_id, json.dumps(team_data))
 
-        return {"status": "initialized", "message": f"{len(players)}명의 선수와 {len(teams)}개 팀 세팅 완료!"}
+        return {"status": "initialized", "message": f"{len(players)}명의 선수와 \
+                {len(teams)}개 팀 세팅 완료!"}

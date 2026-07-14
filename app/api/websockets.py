@@ -67,7 +67,8 @@ async def check_auction_end(room_id: str, expected_deadline: float):
             }, room_id)
         else:
             # Broadcast next player auction
-            player_name = next_result["player_info"].get("name", next_result["state"]["current_player"])
+            player_name = next_result["player_info"].get("name", \
+                                                         next_result["state"]["current_player"])
             retry_count = next_result["player_info"].get("retry_count", 0)
 
             notice_msg = f"다음 경매 대상은 [{player_name}] 선수입니다!"
@@ -108,7 +109,8 @@ async def check_auction_end(room_id: str, expected_deadline: float):
 
             elif next_result["status"] == "started":
                 # normal auction resume
-                player_name = next_result["player_info"].get("name", next_result["state"]["current_player"])
+                player_name = next_result["player_info"].get("name", \
+                                                             next_result["state"]["current_player"])
                 await manager.broadcast({
                     "type": "next_player",
                     "message": f"다음 경매 대상은 [{player_name}] 선수입니다!",
